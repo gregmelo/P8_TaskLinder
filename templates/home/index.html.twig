@@ -18,7 +18,7 @@ title %}Liste des projets - TaskLinker{% endblock %} {% block body %}
             l'archivage) #}
             <a
                 href="{{ path('app_projet_archive', { id: projet.id }) }}"
-                data-confirm="Êtes-vous sûr de vouloir archiver ce projet ?"
+                data-confirm="Êtes-vous sûr de vouloir archiver le projet '{{ projet.titre }}' ?"
             >
                 {# L'icône de la corbeille peut être utilisée pour l'archivage
                 dans le contexte TaskLinker #}
