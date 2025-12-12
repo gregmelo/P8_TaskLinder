@@ -46,7 +46,7 @@
         {# Lien de suppression, utilisation de l'ID de la tâche #}
         <a href="{{ path('app_tache_delete', {'id': tache.id}) }}" 
            class="delete-task" 
-           data-confirm="Êtes-vous sûr de vouloir supprimer cette tâche ?">
+           data-confirm="Êtes-vous sûr de vouloir supprimer la tâche '{{ tache.titre }}' ?">
             Supprimer la tâche
         </a>
         
