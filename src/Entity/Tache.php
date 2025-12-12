@@ -17,6 +17,7 @@ class Tache
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Le titre de la tâche ne peut pas être vide.")]
     private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -25,9 +26,7 @@ class Tache
     #[ORM\Column(type: Types::DATE_MUTABLE, nullable: true)]
     private ?\DateTime $deadline = null;
 
-    #[ORM\Column(type: 'string', length: 50, enumType: StatusEnum::class),
-        Assert\Choice(callback: [StatusEnum::class, 'getValues']) //Validation via l'Enum
-    ]
+    #[ORM\Column(type: 'string', length: 50, enumType: StatusEnum::class)]
     private StatusEnum $statut = StatusEnum::Todo;
 
     #[ORM\ManyToOne(inversedBy: 'taches')]

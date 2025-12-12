@@ -35,6 +35,8 @@ class Projet
 
     public function __construct()
     {
+        $this->estArchive = false;
+
         $this->taches = new ArrayCollection();
         $this->membres = new ArrayCollection();
     }
