@@ -1,11 +1,12 @@
-{# templates/home/index.html.twig #} {% extends 'base.html.twig' %} {% block
-title %}Liste des projets - TaskLinker{% endblock %} {% block body %}
+{# templates/home/index.html.twig #} 
+{% extends 'base.html.twig' %} 
+{% block title %}Liste des projets - TaskLinker{% endblock %} {% block body %}
 <div id="projects-container">
     {# Boucle sur la variable 'projets' passée par le contrôleur #} {% for
     projet in projets %}
     <article class="card-project">
         {# Lien vers la fiche du projet #}
-        <a href="{{ path('app_projet_fiche', { id: projet.id }) }}"> 
+        <a href="{{ path('app_projet_fiche', { id: projet.id }) }}">
             <h2>{{ projet.titre }}</h2>
         </a>
         <div class="card-project-icons">
@@ -18,7 +19,9 @@ title %}Liste des projets - TaskLinker{% endblock %} {% block body %}
             l'archivage) #}
             <a
                 href="{{ path('app_projet_archive', { id: projet.id }) }}"
-                data-confirm="Êtes-vous sûr de vouloir archiver le projet '{{ projet.titre }}' ?"
+                data-confirm="Êtes-vous sûr de vouloir archiver le projet '{{
+                    projet.titre
+                }}' ?"
             >
                 {# L'icône de la corbeille peut être utilisée pour l'archivage
                 dans le contexte TaskLinker #}

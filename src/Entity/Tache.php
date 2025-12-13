@@ -33,7 +33,7 @@ class Tache
     #[ORM\JoinColumn(nullable: false)]
     private ?Projet $projet = null;
 
-    #[ORM\ManyToOne(inversedBy: 'techesAssigne')]
+    #[ORM\ManyToOne(inversedBy: 'tachesAssigne')]
     private ?Employe $employeAssigne = null;
 
     public function getId(): ?int

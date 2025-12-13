@@ -25,8 +25,9 @@ class Employe
     #[ORM\Column(length: 255)]
     private ?string $email = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $statut = null;
+    #[ORM\ManyToOne(inversedBy: 'employes')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?StatutEmploye $statut = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $dateEntree = null;
@@ -35,7 +36,7 @@ class Employe
      * @var Collection<int, Tache>
      */
     #[ORM\OneToMany(targetEntity: Tache::class, mappedBy: 'employeAssigne')]
-    private Collection $techesAssigne;
+    private Collection $tachesAssigne;
 
     /**
      * @var Collection<int, Projet>
@@ -45,7 +46,7 @@ class Employe
 
     public function __construct()
     {
-        $this->techesAssigne = new ArrayCollection();
+        $this->tachesAssigne = new ArrayCollection();
         $this->projets = new ArrayCollection();
     }
 
@@ -90,12 +91,12 @@ class Employe
         return $this;
     }
 
-    public function getStatut(): ?string
+    public function getStatut(): ?StatutEmploye
     {
         return $this->statut;
     }
 
-    public function setStatut(string $statut): static
+    public function setStatut(StatutEmploye $statut): static
     {
         $this->statut = $statut;
 
@@ -117,27 +118,27 @@ class Employe
     /**
      * @return Collection<int, Tache>
      */
-    public function getTechesAssigne(): Collection
+    public function gettachesAssigne(): Collection
     {
-        return $this->techesAssigne;
+        return $this->tachesAssigne;
     }
 
-    public function addTechesAssigne(Tache $techesAssigne): static
+    public function addtachesAssigne(Tache $tachesAssigne): static
     {
-        if (!$this->techesAssigne->contains($techesAssigne)) {
-            $this->techesAssigne->add($techesAssigne);
-            $techesAssigne->setEmployeAssigne($this);
+        if (!$this->tachesAssigne->contains($tachesAssigne)) {
+            $this->tachesAssigne->add($tachesAssigne);
+            $tachesAssigne->setEmployeAssigne($this);
         }
 
         return $this;
     }
 
-    public function removeTechesAssigne(Tache $techesAssigne): static
+    public function removetachesAssigne(Tache $tachesAssigne): static
     {
-        if ($this->techesAssigne->removeElement($techesAssigne)) {
+        if ($this->tachesAssigne->removeElement($tachesAssigne)) {
             // set the owning side to null (unless already changed)
-            if ($techesAssigne->getEmployeAssigne() === $this) {
-                $techesAssigne->setEmployeAssigne(null);
+            if ($tachesAssigne->getEmployeAssigne() === $this) {
+                $tachesAssigne->setEmployeAssigne(null);
             }
         }
 

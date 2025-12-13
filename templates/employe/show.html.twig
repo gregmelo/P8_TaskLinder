@@ -34,7 +34,7 @@
                             </div>
                         </div>
                     </td>
-                    <td>{{ employe.statut }}</td>
+                    <td>{{ employe.statut.libelle }}</td>
                     <td>
                         {# Bouton Éditer (lien vers la page d'édition) #}
                         <a class="button button-edit-team" href="{{ path('app_employe_edit', {'id': employe.id}) }}">

@@ -16,6 +16,20 @@ class TacheRepository extends ServiceEntityRepository
         parent::__construct($registry, Tache::class);
     }
 
+    public function findByProjetSortedByDeadline(int $projetId): array
+    {
+        return $this->createQueryBuilder('t')
+            ->andWhere('t.projet = :projetId')
+            ->setParameter('projetId', $projetId)
+            
+            // Si t.deadline est NULL, on lui donne la valeur 1 (trié en dernier). Sinon 0 (trié en premier).
+            ->addOrderBy('CASE WHEN t.deadline IS NULL THEN 1 ELSE 0 END', 'ASC')
+            ->addOrderBy('t.deadline', 'ASC') // Tri par date la plus proche
+            
+            ->getQuery()
+            ->getResult();
+    }
+
     //    /**
     //     * @return Tache[] Returns an array of Tache objects
     //     */

@@ -10,6 +10,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\StatusEnum;
+use App\Repository\TacheRepository;
 
 final class ProjetController extends AbstractController
 {
@@ -40,12 +41,19 @@ final class ProjetController extends AbstractController
 
     // Route de la fiche projet, récupère le projet grâce à {id}
     #[Route('/projet/{id}', name: 'app_projet_fiche')]
-    public function show(Projet $projet): Response
+    public function show(Projet $projet, TacheRepository $tacheRepository): Response
     {
-        // Récupérer les tâches du projet (elles sont déjà disponibles via la relation $projet->getTaches())
-        $taches = $projet->getTaches(); // Cette méthode existe grâce à l'ORM
+        // === NOUVELLE LOGIQUE : VÉRIFICATION DU STATUT ARCHIVÉ ===
+    if ($projet->isEstArchive()) { 
+        
+        return $this->render('projet/archived.html.twig', [
+            'page_title' => 'Projet Archivé',
+        ], new Response(null, Response::HTTP_FORBIDDEN));
+    }
 
-        // Classer les tâches par statut pour les trois colonnes d'affichage
+        // $taches = $projet->getTaches(); // Cette méthode existe grâce à l'ORM
+        $taches = $tacheRepository->findByProjetSortedByDeadline($projet->getId());
+
         $tachesParStatut = [
             StatusEnum::Todo->value => [],
             StatusEnum::Doing->value => [],
@@ -67,6 +75,13 @@ final class ProjetController extends AbstractController
     #[Route('/projet/{id}/edit', name: 'app_projet_edit')]
     public function edit(Projet $projet, Request $request, EntityManagerInterface $entityManager): Response
     {
+        // === NOUVELLE LOGIQUE : VÉRIFICATION DU STATUT ARCHIVÉ ===
+    if ($projet->isEstArchive()) {
+        return $this->render('projet/archived.html.twig', [
+            'page_title' => 'Projet Archivé',
+        ], new Response(null, Response::HTTP_FORBIDDEN));
+    }
+
         // Projet $projet récupère l'entité existante
         $form = $this->createForm(ProjetType::class, $projet);
 

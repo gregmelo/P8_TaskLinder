@@ -3,12 +3,14 @@
 namespace App\Form;
 
 use App\Entity\Employe;
+use App\Entity\StatutEmploye;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 
 
 
@@ -30,7 +32,9 @@ class EmployeType extends AbstractType
             'label' => 'Date d\'entrée',
             'widget' => 'single_text',
         ])
-        ->add('statut', TextType::class, [
+        ->add('statut', EntityType::class, [
+            'class' => StatutEmploye::class, // Spécifie l'entité que ce champ doit lister
+            'choice_label' => 'libelle', // Spécifie quelle propriété de StatutEmploye afficher dans la liste déroulante
             'label' => 'Statut',
         ])
         ;

@@ -6,15 +6,15 @@
     <ul id="main-menu">
         {% set current_route = app.request.attributes.get('_route') %}
 
-        {# Le lien "Projets" est actif si la route actuelle commence par 'app_projet' ou 'app_tache' (ou 'app_home') #}
-        <li class="{% if current_route == 'app_home' or current_route starts with 'app_projet' or current_route starts with 'app_tache' %}active{% endif %}">
+        {# Section Projets : inclut la home, les projets et les tâches #}
+        <li class="{% if is_active_route(['home', 'projet', 'tache']) %}active{% endif %}">
             <a href="{{ path('app_home') }}">
                 <i class="fa-solid fa-list-check"></i> Projets
             </a>
         </li>
         
-        {# Le lien "Équipe" sera actif si la route commence par 'app_employe' #}
-        <li class="{% if current_route starts with 'app_employe' %}active{% endif %}">
+        {# Section Équipe : inclut uniquement les routes 'app_employe' #}
+        <li class="{% if is_active_route('employe') %}active{% endif %}">
             <a href="{{ path('app_employe') }}">
                 <i class="fa-regular fa-user"></i> Équipe
             </a>
